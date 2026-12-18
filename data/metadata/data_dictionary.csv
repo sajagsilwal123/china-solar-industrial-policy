@@ -1,0 +1,36 @@
+variable,unit,definition,notes
+grant_income_rmb,RMB,Government grant income recognized in profit or loss,Full grant note total; provisional until components and tax treatment reviewed
+rd_total_rmb,RMB,Company-reported total R&D investment,Innovation input; not income-statement R&D expense or an innovation outcome
+revenue_rmb,RMB,Consolidated operating revenue,Positive denominator required
+assets_rmb,RMB,Year-end consolidated total assets,Positive denominator required for logs/ratios
+liabilities_rmb,RMB,Year-end consolidated total liabilities,Use same consolidated boundary as assets
+module_capacity_gw,GW/year nameplate,Year-end annual PV module manufacturing capacity,Uncollected; not shipments/output/installed generation; record geography
+rd_expense_rmb,RMB,Income-statement R&D expense,Accounting diagnostic only
+nonrecurring_grants_rmb,RMB,Government grants classified as nonrecurring,Subset diagnostic; not baseline recognized grants
+sub_pct,percent,100 * grant_income_rmb / revenue_rmb,Provisional; grant scope approval needed for regression
+rdi_pct,percent,100 * rd_total_rmb / revenue_rmb,Common denominator concern with subsidy ratio
+mcg_pct,percent,100 * (C_t / C_(t-1) - 1),Requires consecutive years; positive prior capacity; audited matching scope
+lev_pct,percent,100 * liabilities_rmb / assets_rmb,Changes measured in percentage points
+size_ln_rmb,log RMB,Natural log of assets_rmb,Not the log of assets in a different unit
+*_lag,same as original,Value at fiscal year t-1 for the same issuer,"Exact calendar join, no forward filling"
+has_any_observation,boolean,At least one observed core value,Empty target slots do not count as observations
+grant_scope_reviewed,boolean,Grant components and tax treatment reviewed,False in current pilot
+financial_scope_reviewed,boolean,Financial/R&D definition and business boundary reviewed,False pending fuller audit
+capacity_scope_reviewed,boolean,Observed module capacity definition/geography reviewed,False in current pilot
+relation,eq/gt/approx,Source numerical qualification for industry figures,"eq is the published level, not a claim of zero measurement error"
+china_module_production_gw,GW,Annual solar module output reported for China,One preferred source-backed observation per year; approximate values and lower bounds are marked; source conflicts remain in provenance.
+china_solar_installed_capacity_gw,GW,China cumulative installed solar photovoltaic capacity,IRENASTAT country observations 2000-2025; capacity stock, not gross installations.
+global_solar_installed_capacity_gw,GW,Global cumulative installed solar photovoltaic capacity,Preferred IRENA series 2006-2025; no global PV-specific observation is available here for 2000-2005.
+module_price_cny_per_watt,nominal RMB/W,Typical price of a standard crystalline-silicon solar module,One preferred annual survey observation for 2010-2025; tax treatment is unspecified and values are not inflation-adjusted.
+sub_assets_pct_lag,%,"100 * recognized grants / assets, fiscal year t-1","Alternative scaling only; same Model1 cases, controls and two-way effects"
+year,calendar year,Annual observation year; retain original source-vintage segments.,See docs/METHODOLOGY.md for empirical use and qualifications.
+reported_value,source-reported units,Original value before normalization; see cell_provenance.csv for source locator.,See docs/METHODOLOGY.md for empirical use and qualifications.
+value,variable-specific units,Normalized historical value; MW converted to GW; currency and price units retained.,See docs/METHODOLOGY.md for empirical use and qualifications.
+point_value,variable-specific units,"Reported point estimate, including approximate published estimates; blank for a lower bound.",See docs/METHODOLOGY.md for empirical use and qualifications.
+lower_bound,variable-specific units,Published lower bound; never treated as a point estimate.,See docs/METHODOLOGY.md for empirical use and qualifications.
+source_id,identifier,Key to sources.csv.,See docs/METHODOLOGY.md for empirical use and qualifications.
+comparison_group,source-defined segment,Used to prevent cross-vintage or cross-definition growth calculations.,See docs/METHODOLOGY.md for empirical use and qualifications.
+solar_exports,reported capacity or value,Annual product-specific export observations; original qualifiers and definitions are retained.,See docs/METHODOLOGY.md for empirical use and qualifications.
+sub_pct_lag,percent,Prior calendar-year grant intensity; missing years are not treated as adjacent lags.,See docs/METHODOLOGY.md for empirical use and qualifications.
+size_ln_rmb_lag,log RMB,Natural log of prior calendar-year total assets.,See docs/METHODOLOGY.md for empirical use and qualifications.
+lev_pct_lag,percent,100 × prior calendar-year total liabilities / total assets.,See docs/METHODOLOGY.md for empirical use and qualifications.

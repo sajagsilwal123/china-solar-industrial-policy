@@ -1,0 +1,45 @@
+# Raw research data — never commit
+/data/raw/
+
+# Temporary and intermediate data
+/data/interim/
+/data/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Archives and checkpoints
+*.zip
+*.tar.gz
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+#checklist
+/checklist
