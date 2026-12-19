@@ -1,0 +1,571 @@
+{
+  "model1": {
+    "N": 60,
+    "firms": 10,
+    "clusters": 10,
+    "years": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "rank": 22,
+    "columns": 22,
+    "residual_df": 38,
+    "consecutive_outcome_pairs": 45,
+    "observations_by_firm": [
+      {
+        "firm_id": "002459.SZ",
+        "firm_name": "JA Solar",
+        "N": 4,
+        "years": [
+          2021,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 2
+      },
+      {
+        "firm_id": "002506.SZ",
+        "firm_name": "GCL System Integration",
+        "N": 8,
+        "years": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 6
+      },
+      {
+        "firm_id": "300118.SZ",
+        "firm_name": "Risen Energy",
+        "N": 9,
+        "years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 7
+      },
+      {
+        "firm_id": "300393.SZ",
+        "firm_name": "Jolywood",
+        "N": 5,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 4
+      },
+      {
+        "firm_id": "600537.SH",
+        "firm_name": "Eging PV",
+        "N": 9,
+        "years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 7
+      },
+      {
+        "firm_id": "600732.SH",
+        "firm_name": "Aiko Solar",
+        "N": 2,
+        "years": [
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 1
+      },
+      {
+        "firm_id": "601012.SH",
+        "firm_name": "LONGi Green Energy",
+        "N": 9,
+        "years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2025
+        ],
+        "consecutive_pairs": 7
+      },
+      {
+        "firm_id": "688223.SH",
+        "firm_name": "Jinko Solar Co.",
+        "N": 5,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 4
+      },
+      {
+        "firm_id": "688472.SH",
+        "firm_name": "CSI Solar Co.",
+        "N": 3,
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 2
+      },
+      {
+        "firm_id": "688599.SH",
+        "firm_name": "Trina Solar",
+        "N": 6,
+        "years": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 5
+      }
+    ],
+    "within_firm_variation": [
+      {
+        "firm_id": "002459.SZ",
+        "variable": "rdi_pct",
+        "sd": 0.586455885772223,
+        "distinct": 4
+      },
+      {
+        "firm_id": "002459.SZ",
+        "variable": "sub_pct_lag",
+        "sd": 0.1645918593104072,
+        "distinct": 4
+      },
+      {
+        "firm_id": "002459.SZ",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.5099906322866149,
+        "distinct": 4
+      },
+      {
+        "firm_id": "002459.SZ",
+        "variable": "lev_pct_lag",
+        "sd": 7.337891181969387,
+        "distinct": 4
+      },
+      {
+        "firm_id": "002506.SZ",
+        "variable": "rdi_pct",
+        "sd": 0.24464293344353719,
+        "distinct": 8
+      },
+      {
+        "firm_id": "002506.SZ",
+        "variable": "sub_pct_lag",
+        "sd": 0.43734497674174794,
+        "distinct": 8
+      },
+      {
+        "firm_id": "002506.SZ",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.24246625547503028,
+        "distinct": 8
+      },
+      {
+        "firm_id": "002506.SZ",
+        "variable": "lev_pct_lag",
+        "sd": 6.5186553457763186,
+        "distinct": 8
+      },
+      {
+        "firm_id": "300118.SZ",
+        "variable": "rdi_pct",
+        "sd": 1.24933795094086,
+        "distinct": 9
+      },
+      {
+        "firm_id": "300118.SZ",
+        "variable": "sub_pct_lag",
+        "sd": 0.6938641615623686,
+        "distinct": 9
+      },
+      {
+        "firm_id": "300118.SZ",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.6420707333413844,
+        "distinct": 9
+      },
+      {
+        "firm_id": "300118.SZ",
+        "variable": "lev_pct_lag",
+        "sd": 7.175515311888261,
+        "distinct": 9
+      },
+      {
+        "firm_id": "300393.SZ",
+        "variable": "rdi_pct",
+        "sd": 0.7354032949934344,
+        "distinct": 5
+      },
+      {
+        "firm_id": "300393.SZ",
+        "variable": "sub_pct_lag",
+        "sd": 0.40304534006990517,
+        "distinct": 5
+      },
+      {
+        "firm_id": "300393.SZ",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.25503843217537303,
+        "distinct": 5
+      },
+      {
+        "firm_id": "300393.SZ",
+        "variable": "lev_pct_lag",
+        "sd": 8.180714245860354,
+        "distinct": 5
+      },
+      {
+        "firm_id": "600537.SH",
+        "variable": "rdi_pct",
+        "sd": 0.7129507142714766,
+        "distinct": 9
+      },
+      {
+        "firm_id": "600537.SH",
+        "variable": "sub_pct_lag",
+        "sd": 0.9784962343045942,
+        "distinct": 9
+      },
+      {
+        "firm_id": "600537.SH",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.2487035778556627,
+        "distinct": 9
+      },
+      {
+        "firm_id": "600537.SH",
+        "variable": "lev_pct_lag",
+        "sd": 15.877379838523986,
+        "distinct": 9
+      },
+      {
+        "firm_id": "600732.SH",
+        "variable": "rdi_pct",
+        "sd": 2.804449578964002,
+        "distinct": 2
+      },
+      {
+        "firm_id": "600732.SH",
+        "variable": "sub_pct_lag",
+        "sd": 4.508403885856754,
+        "distinct": 2
+      },
+      {
+        "firm_id": "600732.SH",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.010873697623956553,
+        "distinct": 2
+      },
+      {
+        "firm_id": "600732.SH",
+        "variable": "lev_pct_lag",
+        "sd": 7.908541468838078,
+        "distinct": 2
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "rdi_pct",
+        "sd": 0.6394111846354459,
+        "distinct": 9
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "sub_pct_lag",
+        "sd": 0.1863156451433865,
+        "distinct": 9
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.9188469353058291,
+        "distinct": 9
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "lev_pct_lag",
+        "sd": 5.3258796292543105,
+        "distinct": 9
+      },
+      {
+        "firm_id": "688223.SH",
+        "variable": "rdi_pct",
+        "sd": 1.2195112797275562,
+        "distinct": 5
+      },
+      {
+        "firm_id": "688223.SH",
+        "variable": "sub_pct_lag",
+        "sd": 1.0230255630196852,
+        "distinct": 5
+      },
+      {
+        "firm_id": "688223.SH",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.3994689578867113,
+        "distinct": 5
+      },
+      {
+        "firm_id": "688223.SH",
+        "variable": "lev_pct_lag",
+        "sd": 3.5353777842560317,
+        "distinct": 5
+      },
+      {
+        "firm_id": "688472.SH",
+        "variable": "rdi_pct",
+        "sd": 0.9289811773430925,
+        "distinct": 3
+      },
+      {
+        "firm_id": "688472.SH",
+        "variable": "sub_pct_lag",
+        "sd": 0.8177841198506944,
+        "distinct": 3
+      },
+      {
+        "firm_id": "688472.SH",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.1764856258860978,
+        "distinct": 3
+      },
+      {
+        "firm_id": "688472.SH",
+        "variable": "lev_pct_lag",
+        "sd": 5.625133471119912,
+        "distinct": 3
+      },
+      {
+        "firm_id": "688599.SH",
+        "variable": "rdi_pct",
+        "sd": 0.6914116872322742,
+        "distinct": 6
+      },
+      {
+        "firm_id": "688599.SH",
+        "variable": "sub_pct_lag",
+        "sd": 0.32155560887527807,
+        "distinct": 6
+      },
+      {
+        "firm_id": "688599.SH",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.510548033479107,
+        "distinct": 6
+      },
+      {
+        "firm_id": "688599.SH",
+        "variable": "lev_pct_lag",
+        "sd": 3.4696323527554096,
+        "distinct": 6
+      }
+    ],
+    "absorbed_covariates": [],
+    "covariate_rank_after_FE": 3,
+    "fixed_effects_absorb": "Issuer-invariant attributes and common year shocks; they do not absorb issuer-specific changing demand, grant targeting or reverse causality.",
+    "status": "ESTIMATED",
+    "estimated": true
+  },
+  "model2": {
+    "N": 13,
+    "firms": 2,
+    "clusters": 2,
+    "years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "rank": 13,
+    "columns": 13,
+    "residual_df": 0,
+    "consecutive_outcome_pairs": 10,
+    "observations_by_firm": [
+      {
+        "firm_id": "300118.SZ",
+        "firm_name": "Risen Energy",
+        "N": 6,
+        "years": [
+          2019,
+          2020,
+          2021,
+          2023,
+          2024,
+          2025
+        ],
+        "consecutive_pairs": 4
+      },
+      {
+        "firm_id": "601012.SH",
+        "firm_name": "LONGi Green Energy",
+        "N": 7,
+        "years": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "consecutive_pairs": 6
+      }
+    ],
+    "within_firm_variation": [
+      {
+        "firm_id": "300118.SZ",
+        "variable": "mcg_pct",
+        "sd": 26.982270396531835,
+        "distinct": 6
+      },
+      {
+        "firm_id": "300118.SZ",
+        "variable": "sub_pct_lag",
+        "sd": 0.7254383544972313,
+        "distinct": 6
+      },
+      {
+        "firm_id": "300118.SZ",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.38451673879349796,
+        "distinct": 6
+      },
+      {
+        "firm_id": "300118.SZ",
+        "variable": "lev_pct_lag",
+        "sd": 7.071240287238229,
+        "distinct": 6
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "mcg_pct",
+        "sd": 83.7345743119277,
+        "distinct": 7
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "sub_pct_lag",
+        "sd": 0.1265085754016683,
+        "distinct": 7
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "size_ln_rmb_lag",
+        "sd": 0.6951078618234012,
+        "distinct": 7
+      },
+      {
+        "firm_id": "601012.SH",
+        "variable": "lev_pct_lag",
+        "sd": 4.176155687199165,
+        "distinct": 7
+      }
+    ],
+    "absorbed_covariates": [],
+    "covariate_rank_after_FE": 3,
+    "fixed_effects_absorb": "Issuer-invariant attributes and common year shocks; they do not absorb issuer-specific changing demand, grant targeting or reverse causality.",
+    "status": "PROPOSED_ONLY",
+    "estimated": false,
+    "blocking_reasons": [
+      "fewer than 60 complete firm-years",
+      "fewer than 10 firms",
+      "at most five residual degrees of freedom"
+    ],
+    "complete_control_rows": 60,
+    "missing_capacity_pairs": 47
+  },
+  "versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "ipykernel": "7.4.0"
+  },
+  "input_sha256": {
+    "data/raw/firm_registry.csv": "618d427a095e43d8d5f4df461e5854aa8704d0d0d5430ba261f8002a6c3f96a6",
+    "data/raw/irenastat_2026_h2_pv_capacity.csv": "7f7a6c0ed85e0e9bf274bbfc0bc9f5234a45cb15e4a50bbf7ab52bb3cdba2cbd",
+    "data/raw/manual/context_observations.csv": "b00f63cd9d62017feb40c6f8c1ab2324429d61dbbee748da89ba4284fcb23b01",
+    "data/raw/manual/firm_observations.csv": "f9075d081a64c28db6dad04786c83993248bf2d1536f67786988a369488aa08e",
+    "data/raw/manual/historical_observations.csv": "829fb77aea5b641cc4f01343d6cf2665def4277adab8a7f1133160181e5a9bf1",
+    "data/raw/manual/literature_review.csv": "82a598020aa521567d83851f607ea436d7fd3632dc5a995eeede9bb1433976d6",
+    "data/raw/manual/manufacturing_observations.csv": "6693ff2ed5aa7073561feb51215bb7fbdef5041efaefd0cca75fbd553ca84300",
+    "data/raw/manual/policy_events.csv": "bf0892d59dd90dedf8904a3181b8048020fc33ff2dc3b78bd998ef9dddeb2472",
+    "data/raw/manual/scope_reviews.csv": "22a1bbd761773f1d9ddb57d0239640314b7291f08534529ee5c543e623f1473b",
+    "data/raw/manual/technology_observations.csv": "53cd85b9ffbfb9a9cc118a884bab30111c28a93f99fe90aafc146c267ee4e757",
+    "data/raw/preserved_evidence/historical_observations_before_refined.csv": "4c3f5ef883e7632bd4fa5a8ca25aa2abf932390456845fdfea16607507096958",
+    "data/raw/source_manifest.csv": "32e7fb6b12c4ccb03fcd082c2eabd1d23ad686a4cc5496618b50fb1b97632e6e",
+    "data/raw/source_texts.zip": "4eec487bacff3669f6861aae64d0203bb8ce6640c9ad347563f0a922ec8a541d",
+    "src/acquisition.py": "ba0128ed49ca9ac415941c8533c5ce698b9070cfc698c4a53aa7654874b69dd8",
+    "src/analysis.py": "18b5b5a3dca146a85997f99c22276677cd620ebc69c8dfd0f702befbb2e2ca89",
+    "src/cleaning.py": "653317e2b074802dd9536ea0fbffb6c09c68db93320d828049e0cd97ca08afd4",
+    "src/visualization.py": "bd2f5f7bfc79f241cc51b69024092531cf48b274407c43722eefc128dc9982b5",
+    "data/metadata/research_scope.json": "38f105f6cde84a8fba57b54bd48ae0fc03285590a4111b129b5ef7a02523fe9a",
+    "data/metadata/corporate_eligibility.csv": "6188989bd858b07d2b3e57ec1277a50cb9756b9a5f53b6b91385fe4e6d0b0b89",
+    "data/metadata/grant_component_reconciliation.csv": "d8ac2c88dff9a8e6b2a36134a297bc6201cf4019fce7e5477fff29aa3dd0313a",
+    "data/metadata/grant_tax_exclusions.csv": "49dc02907d50be1ae320f0adeeb2fce07d6cfb2307cfa794c5ee8bd31129ccb2",
+    "data/metadata/original_pdf_pagination_reviews.csv": "f11db7ffbaf961bcf3d8bc8e6e9b877f3abf9ba91436a897c2d309d60a638406",
+    "data/metadata/source_cache_index.csv": "f1549baace5c48d9bfe70fc7eee08c1e83325f2bf6372fa270bc07f3f018e486",
+    "notebook_cell_sources": "59e8a0b5702e1e3da0a4f2c154807d72473ae7faf452fdd487084adef4adf2aa"
+  },
+  "source_input_references": 360,
+  "independent_pdf_page_input_references": 21,
+  "numeric_source_checks_passed": true,
+  "inference_method": "Statsmodels OLS with firm/year dummies, CR1 firm clustering, use_correction=True, df_correction=True, use_t=True; inference df=G-1",
+  "notebook": {
+    "status": "PENDING_NEW_KERNEL",
+    "reason": "Inputs or source changed since the last successful kernel execution"
+  },
+  "data_cutoff": "2026-12-12",
+  "analysis_updated": "2026-12-18"
+}

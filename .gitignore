@@ -43,3 +43,5 @@ Thumbs.db
 
 #checklist
 /checklist
+# Research paper stays outside version control
+/Research Paper/

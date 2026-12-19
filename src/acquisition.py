@@ -10,22 +10,21 @@ import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 
 def read_source_text(source_id,root=ROOT):
-    provenance=pd.read_csv(Path(root)/'data/metadata/cell_provenance.csv',keep_default_na=False)
-    index=provenance.loc[provenance.record_type.eq('source_cache_index')]
+    index=pd.read_csv(Path(root)/'data/metadata/source_cache_index.csv',keep_default_na=False)
     item=index.loc[index.source_id.eq(source_id)]
     if len(item)!=1:raise ValueError(f'No unique cached text for {source_id}')
-    item=json.loads(item.iloc[0].evidence_json)
+    item=item.iloc[0]
     with zipfile.ZipFile(Path(root)/'data/raw/source_texts.zip') as archive:
-        content=archive.read(item['member'])
-    if hashlib.sha256(content).hexdigest()!=item['sha256']:raise ValueError('Source-text checksum mismatch')
+        content=archive.read(item.member)
+    if hashlib.sha256(content).hexdigest()!=item.sha256:raise ValueError('Source-text checksum mismatch')
     return content.decode('utf-8')
 
 def retrieve(source_ids,root=ROOT):
     """Optional public retrieval; never replace reviewed text or bypass access controls."""
     import requests
-    root=Path(root);manifest=pd.read_csv(root/'data/metadata/sources.csv',keep_default_na=False)
+    root=Path(root);manifest=pd.read_csv(root/'data/raw/source_manifest.csv',keep_default_na=False)
     if not set(source_ids).issubset(manifest.source_id):raise ValueError('Unregistered source')
-    destination=root/'data/raw/downloads';destination.mkdir(parents=True,exist_ok=True);results=[]
+    destination=root/'.cache';destination.mkdir(exist_ok=True);results=[]
     for row in manifest.loc[manifest.source_id.isin(source_ids)].itertuples():
         response=requests.get(row.url,timeout=30);response.raise_for_status();content=response.content
         if row.format=='pdf' and not content.startswith(b'%PDF'):raise ValueError('Expected PDF, received a different response')

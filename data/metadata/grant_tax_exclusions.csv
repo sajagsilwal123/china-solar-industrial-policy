@@ -1,0 +1,12 @@
+firm_id,year,excluded_rmb,source_id,original_label,locator
+002506.SZ,2017,80223.48,gcl_2017,"阜宁光伏发电增值税即征即退               80,223.48",Cached text line 6518; original PDF pagination pending
+002506.SZ,2017,2576.99,gcl_2017,"句容光伏发电增值税即征即退                                            2,576.99",Cached text line 6545; original PDF pagination pending
+002506.SZ,2020,1047.50,gcl_2020,"| 增值税即征即退收入 | 1,047.50 | 其他收益 | 1,047.50 |",Cached text line 6328; original PDF pagination pending
+002506.SZ,2021,568.33,gcl_2021,| 增值税即征即退收入 | 568.33 | 其他收益 | 568.33 |,Cached text line 6707; original PDF pagination pending
+300118.SZ,2017,129600.75,risen_2017,"增值税即征即退                                                                129,600.75      与收益相关",Cached text line 6479; original PDF pagination pending
+300118.SZ,2018,123739.32,risen_2018,"| 收增值税即征即退 （1-12月） | 123,739.32 | 与收益相关 |",Cached text line 5952; original PDF pagination pending
+300118.SZ,2019,88025.22,risen_2019,"| 收到代扣代缴税款手续费补贴 | 88,025.22 | 收益相关 |",Cached text line 7112; original PDF pagination pending
+300118.SZ,2019,699945.02,risen_2019,"| 进项税加计扣除 | 699,945.02 | 收益相关 |",Cached text line 7122; original PDF pagination pending
+688599.SH,2019,1698613.44,trina_2020,"| 增值税退税 | 55,716.52 | 1,698,613.44 |",Cached text line 6202; original PDF pagination pending
+688599.SH,2020,55716.52,trina_2020,"| 增值税退税 | 55,716.52 | 1,698,613.44 |",Cached text line 6202; original PDF pagination pending
+688599.SH,2020,73601.73,trina_2020,"| 所得税退税 | 73,601.73 |",Cached text line 6206; original PDF pagination pending

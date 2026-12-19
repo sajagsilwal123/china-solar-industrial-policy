@@ -1,0 +1,11 @@
+year,source_id,china_gw,world_gw,share_pct,locator,url
+2011,pvps_ar2016,22.798000000000002,36.996,61.62287814898908,PDF p.54 Table 9; PDF p.54 Table 9,https://iea-pvps.org/wp-content/uploads/2020/01/IEA-PVPS_RA2016-web.pdf
+2012,pvps_ar2016,25.214000000000002,38.75,65.0683870967742,PDF p.54 Table 9; PDF p.54 Table 9,https://iea-pvps.org/wp-content/uploads/2020/01/IEA-PVPS_RA2016-web.pdf
+2013,pvps_ar2016,25.61,39.987,64.04581488983919,PDF p.54 Table 9; PDF p.54 Table 9,https://iea-pvps.org/wp-content/uploads/2020/01/IEA-PVPS_RA2016-web.pdf
+2015,pvps_ar2016,43.9,63.5,69.13385826771653,PDF p.54 Table 9; PDF p.54 Table 9,https://iea-pvps.org/wp-content/uploads/2020/01/IEA-PVPS_RA2016-web.pdf
+2018,pvps_nsr2018,85.7,119.0,72.01680672268908,PDF25 Table23 production; PDF20 sec4.2.2 capacity; PDF25 Table23,https://iea-pvps.org/wp-content/uploads/2020/01/NSR_China_2018.pdf
+2019,pvps_trends2020,98.6,140.0,70.42857142857143,"printed p.43, module production paragraph; printed p.43, module production paragraph",https://iea-pvps.org/wp-content/uploads/2020/11/IEA_PVPS_Trends_Report_2020.pdf
+2020,pvps_trends2021,124.6,178.0,70.0,PDF p.46 solar cell and module production section; PDF p.46 solar cell and module production section,https://iea-pvps.org/wp-content/uploads/2022/01/IEA-PVPS-Trends-report-2021-4.pdf
+2021,pvps_trends2022,181.8,242.0,75.12396694214875,PDF p.50 solar cell and module production section; PDF p.50 solar cell and module production section,https://iea-pvps.org/wp-content/uploads/2023/02/PVPS_Trend_Report_2022.pdf
+2022,pvps_trends2023,294.7,378.6,77.83940834653988,PDF53 module section; PDF57 Table4.2,https://iea-pvps.org/wp-content/uploads/2023/10/PVPS_Trends_Report_2023_WEB.pdf
+2024,pvps_fact2025,627.0,726.0,86.36363636363636,PDF6 factsheet; PDF6 factsheet,https://iea-pvps.org/wp-content/uploads/2025/12/Trends-2025-FS.pdf

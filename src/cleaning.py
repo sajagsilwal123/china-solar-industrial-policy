@@ -2,6 +2,7 @@
 from pathlib import Path
 from decimal import Decimal, InvalidOperation
 import json
+import hashlib
 import numpy as np
 import pandas as pd
 
@@ -9,25 +10,6 @@ ROOT=Path(__file__).resolve().parents[1]
 VARIABLES=['grant_income_rmb','rd_total_rmb','revenue_rmb','assets_rmb','liabilities_rmb','module_capacity_gw']
 DIAGNOSTICS=['rd_expense_rmb','nonrecurring_grants_rmb']
 UNIT_FACTORS={'RMB':Decimal(1),'RMB_10k':Decimal(10000),'RMB_million':Decimal(1000000),'RMB_100m':Decimal(100000000),'GW':Decimal(1),'MW':Decimal('.001')}
-
-def provenance_records(root, record_type):
-    """Read one preserved register from the consolidated evidence file."""
-    records=pd.read_csv(Path(root)/'data/metadata/cell_provenance.csv',keep_default_na=False)
-    selected=records.loc[records.record_type.eq(record_type),'evidence_json']
-    return pd.DataFrame([json.loads(value) for value in selected])
-
-def source_records(root, relative_path, record_type):
-    """Prefer local raw inputs; reproduce from the retained provenance register otherwise."""
-    path=Path(root)/relative_path
-    if path.exists():return pd.read_csv(path,dtype=str,keep_default_na=False)
-    records=provenance_records(root,record_type)
-    if records.empty:raise FileNotFoundError(f'No local {relative_path} or retained {record_type} records')
-    return records.astype(str)
-
-def research_scope(root):
-    records=provenance_records(root,'research_scope')
-    if len(records)!=1:raise ValueError('Research scope configuration is not unique')
-    return records.iloc[0].to_dict()
 
 def normalize_value(value: str, unit: str, variable: str) -> float:
     """Parse explicit numbers only; reject unknown units, infinities and ambiguity."""
@@ -79,8 +61,8 @@ def derive(frame: pd.DataFrame) -> pd.DataFrame:
     return frame.sort_values(["firm_id", "fiscal_year"]).reset_index(drop=True)
 
 def clean_firms(root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    raw = source_records(root,'data/raw/manual/firm_observations.csv','corporate_observation')
-    sources = pd.read_csv(root / "data/metadata/sources.csv", dtype=str, keep_default_na=False)
+    raw = pd.read_csv(root / "data/raw/manual/firm_observations.csv", dtype=str, keep_default_na=False)
+    sources = pd.read_csv(root / "data/raw/source_manifest.csv", dtype=str, keep_default_na=False)
     allowed = set(VARIABLES + DIAGNOSTICS)
     if not set(raw.variable).issubset(allowed):
         raise ValueError("Unrecognized variable in extraction file")
@@ -97,10 +79,10 @@ def clean_firms(root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
                                for r in raw.itertuples()]
     raw["fiscal_year"] = pd.to_numeric(raw.fiscal_year, errors="raise").astype(int)
     raw = raw.merge(sources[["source_id", "url", "access_status"]], on="source_id", validate="many_to_one")
-    registry = provenance_records(root,'firm_registry')
+    registry = pd.read_csv(root / "data/raw/firm_registry.csv", dtype=str, keep_default_na=False)
     if not set(raw.firm_id).issubset(registry.firm_id):
         raise ValueError("Unregistered firm")
-    reviews = provenance_records(root,'scope_review')
+    reviews = pd.read_csv(root / "data/raw/manual/scope_reviews.csv", dtype=str, keep_default_na=False)
     if reviews.duplicated(["firm_id", "fiscal_year"]).any():
         raise ValueError("Duplicate firm-year review")
     reviews["fiscal_year"] = reviews.fiscal_year.astype(int)
@@ -120,8 +102,9 @@ def clean_firms(root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
         wide[c] = wide[c].astype('boolean').fillna(False).astype(bool)
     for c in ["capacity_geography", "capacity_definition", "review_notes"]:
         wide[c] = wide[c].fillna("")
-    eligibility = provenance_records(root,'corporate_eligibility')
-    if len(eligibility):
+    eligibility_path = root / "data/metadata/corporate_eligibility.csv"
+    if eligibility_path.exists():
+        eligibility = pd.read_csv(eligibility_path, keep_default_na=False)
         eligibility['preferred_sample_eligible'] = eligibility.preferred_sample_eligible.astype(str).str.lower().eq('true')
         wide = wide.merge(eligibility[['firm_id','preferred_sample_eligible','eligible_from_year']],on='firm_id',how='left',validate='many_to_one')
         wide['preferred_sample_eligible'] = wide.preferred_sample_eligible.astype('boolean').fillna(False).astype(bool) & wide.fiscal_year.ge(pd.to_numeric(wide.eligible_from_year,errors='coerce'))
@@ -142,7 +125,7 @@ def clean_firms(root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     # exited manufacturers. Flag it for review rather than deleting such firms.
     wide["negative_equity_flag"] = wide.liabilities_rmb.gt(wide.assets_rmb) & wide.assets_rmb.notna()
     wide["has_any_observation"] = wide[VARIABLES].notna().any(axis=1)
-    scope = research_scope(root)
+    scope = json.loads((root / "data/metadata/research_scope.json").read_text())
     wide["is_outcome_window"] = wide.fiscal_year.le(scope["annual_last_complete_year"])
     refs = raw.groupby(["firm_id", "fiscal_year"]).source_id.agg(lambda s: ";".join(sorted(set(s))))
     wide = wide.merge(refs.rename("source_ids"), on=["firm_id", "fiscal_year"], how="left")
@@ -173,8 +156,9 @@ def historical_cagr(data: pd.DataFrame, start: int, end: int) -> tuple[float | N
     return float(100 * ((b.point_value / a.point_value) ** (1 / (end - start)) - 1)), "computed; endpoints may be reported estimates"
 
 def load_history(root: Path) -> pd.DataFrame:
-    data = source_records(root,'data/raw/manual/historical_observations.csv','historical_observation')
-    manifest = pd.read_csv(root / "data/metadata/sources.csv", keep_default_na=False)
+    data = pd.read_csv(root / "data/raw/manual/historical_observations.csv", keep_default_na=False)
+    data = pd.concat([data, irena_observations(root)], ignore_index=True)
+    manifest = pd.read_csv(root / "data/raw/source_manifest.csv", keep_default_na=False)
     if data.duplicated(["series_id", "variable", "year"]).any():
         raise ValueError("Duplicate source-series observation")
     if not set(data.source_id).issubset(manifest.source_id):
@@ -191,7 +175,6 @@ def load_history(root: Path) -> pd.DataFrame:
         if data[column].eq("").any():
             raise ValueError(f"Missing historical provenance: {column}")
     data["year"] = pd.to_numeric(data.year, errors="raise").astype(int)
-    data["baseline_rank"] = pd.to_numeric(data.baseline_rank, errors="raise")
     data["reported_value"] = pd.to_numeric(data.reported_value, errors="raise")
     if not np.isfinite(data.reported_value).all() or data.reported_value.lt(0).any():
         raise ValueError("Invalid historical numerical observation")
@@ -212,14 +195,69 @@ def reviewed_mask(frame):
         & frame.financial_basis.eq(frame.financial_basis_lag))
 
 
-def history_baseline(history):
-    return history.sort_values(['baseline_rank','source_id']).drop_duplicates(['variable','year'])
+def irena_observations(root=ROOT):
+    """Rebuild China and world PV stocks from the original IRENASTAT country extract."""
+    path=Path(root)/'data/raw/irenastat_2026_h2_pv_capacity.csv'
+    source='irenastat_2026_h2'
+    manifest=pd.read_csv(Path(root)/'data/raw/source_manifest.csv',keep_default_na=False).set_index('source_id')
+    if hashlib.sha256(path.read_bytes()).hexdigest() not in manifest.loc[source,'notes']:
+        raise ValueError('IRENASTAT original CSV checksum mismatch')
+    data=pd.read_csv(path,skiprows=2,encoding='cp1252',keep_default_na=False)
+    if (len(data)!=224*26 or data['Country/area'].nunique()!=224 or data.duplicated(['Country/area','Year']).any()
+            or set(data.Year)!=set(range(2000,2026)) or not data.groupby('Year')['Country/area'].size().eq(224).all()):
+        raise ValueError('Incomplete IRENASTAT country/year extract')
+    for col,expected in [('Technology','Solar photovoltaic'),('Data Type','Electrical Installed Capacity (MW)'),('Grid connection','All')]:
+        if not data[col].eq(expected).all():raise ValueError(f'Unexpected IRENASTAT dimension: {col}')
+    data['mw']=pd.to_numeric(data['Electricity statistics'].replace('..',np.nan),errors='raise')
+    if data.mw.lt(0).any():raise ValueError('Negative installed capacity')
+    china=data.loc[data['Country/area'].eq('China')].set_index('Year').mw
+    if china.isna().any():raise ValueError('Missing China capacity')
+    world=data.groupby('Year').mw.agg(['sum','count'])
+    if (world['sum']<china).any():raise ValueError('World capacity smaller than China')
+    rows=[]
+    for region,values in [('china',china),('global',world['sum'])]:
+        var=f'{region}_solar_installed_capacity_gw'
+        for year,mw in values.items():
+            note=('China country row; grid connection All' if region=='china' else
+                f'Sum of {world.loc[year,"count"]} numeric country/area entries of 224; .. excluded, not imputed')
+            rows.append(dict(observation_id=f'{source}_{region}_{year}',series_id=source,variable=var,year=year,
+                reported_value=round(mw,2),reported_unit='MW',relation='eq',scope='Solar photovoltaic installed electrical capacity, all grid connections',
+                source_id=source,locator=f'Original CSV, Year={year}; {note}',comparison_group=source,source_flag='',baseline_rank=-10,
+                retrieved_on=manifest.loc[source,'retrieved_on'],notes=note))
+    return pd.DataFrame(rows)
+
+
+def history_baseline(history,root=ROOT):
+    preferences=json.loads((Path(root)/'data/metadata/research_scope.json').read_text())['industry_baseline_observations']
+    ids=[obs for by_year in preferences.values() for obs in by_year.values()]
+    if len(ids)!=len(set(ids)) or not set(ids).issubset(history.observation_id):
+        raise ValueError('Invalid explicit historical baseline selection')
+    selected=history.loc[history.observation_id.isin(ids)|history.source_id.eq('irenastat_2026_h2')].copy()
+    if selected.duplicated(['variable','year']).any():raise ValueError('More than one primary reading per indicator/year')
+    return selected.sort_values(['variable','year']).reset_index(drop=True)
+
+
+def industry_year(history,root=ROOT):
+    baseline=history_baseline(history,root)
+    grid=pd.DataFrame(index=pd.Index(range(2000,2026),name='year'))
+    for var,group in baseline.groupby('variable'):
+        g=group.set_index('year');grid[var]=g.point_value
+        grid[var+'_source_id']=g.source_id
+        grid[var+'_relation']=g.relation
+        if g.lower_bound.notna().any():grid[var+'_lower_bound']=g.lower_bound
+    for region in ['china','global']:
+        stock=f'{region}_solar_installed_capacity_gw'
+        grid[f'{region}_solar_net_additions_gw']=grid[stock].diff()
+    return grid.reset_index()
 
 
 def matched_production_shares(history, root=ROOT):
-    """Only the same source's country numerator and world denominator form a share."""
-    rows=[];preferences=research_scope(root).get('manufacturing_share_preferences',{})
+    """Use matched source-year module output, never a cross-vintage division."""
+    scope=json.loads((Path(root)/'data/metadata/research_scope.json').read_text())
+    preferences=scope.get('manufacturing_share_preferences',{})
+    rows=[]
     for (year,source),g in history.groupby(['year','source_id']):
+        if year in scope.get('manufacturing_share_excluded_years',[]):continue
         cn=g.loc[g.variable.eq('china_module_production_gw')&g.point_value.notna()]
         world=g.loc[g.variable.eq('global_module_production_gw')&g.point_value.gt(0)]
         if len(cn)>1:cn=cn.loc[cn.baseline_rank.eq(cn.baseline_rank.min())]
@@ -235,54 +273,9 @@ def matched_production_shares(history, root=ROOT):
     return data.loc[data.preferred].drop(columns='preferred').sort_values('year').reset_index(drop=True)
 
 
-def build_industry_year(history,root=ROOT):
-    """Combine compatible annual industry and technology observations in long form."""
-    root=Path(root)
-    common=['series_id','year','variable','value','point_value','lower_bound','reported_value','reported_unit',
-        'relation','scope','source_id','url','locator','comparison_group','source_flag','baseline_rank',
-        'retrieved_on','observation_status','technology','yoy_pct','annual_net_change','notes']
-    historical=history.loc[~history.variable.str.startswith('module_export_')].copy()
-    historical['observation_status']='SOURCE_REPORTED'
-    historical['technology']=''
-    technology=source_records(root,'data/raw/manual/technology_observations.csv','technology_observation')
-    sources=pd.read_csv(root/'data/metadata/sources.csv',keep_default_na=False)
-    if not set(technology.source_id).issubset(sources.source_id):raise ValueError('Unknown technology source')
-    technology=technology.loc[technology.observation_status.eq('ACTUAL')].copy()
-    technology['year']=pd.to_numeric(technology.year,errors='raise').astype(int)
-    technology['reported_value']=pd.to_numeric(technology.value,errors='raise')
-    technology['value']=technology.reported_value
-    technology['point_value']=technology.value.where(technology.relation.ne('gt'))
-    technology['lower_bound']=technology.value.where(technology.relation.eq('gt'))
-    technology['variable']=technology.metric
-    technology['series_id']='technology_'+technology.technology+'_'+technology.metric+'_'+technology.comparison_group
-    technology['reported_unit']=technology.unit
-    technology['locator']=technology.locator
-    technology['retrieved_on']=technology.merge(sources[['source_id','retrieved_on']],on='source_id',validate='many_to_one').retrieved_on.to_numpy()
-    technology=technology.merge(sources[['source_id','url']],on='source_id',validate='many_to_one')
-    technology['source_flag']='';technology['baseline_rank']='';technology['annual_net_change']=np.nan;technology['yoy_pct']=np.nan
-    technology=technology.rename(columns={'observation_status':'observation_status','notes':'notes'})
-    for column in common:
-        if column not in technology:technology[column]=''
-        if column not in historical:historical[column]=''
-    combined=pd.concat([historical[common],technology[common]],ignore_index=True,sort=False)
-    combined['year']=pd.to_numeric(combined.year,errors='raise').astype(int)
-    combined['value']=pd.to_numeric(combined.value,errors='coerce')
-    combined['point_value']=pd.to_numeric(combined.point_value,errors='coerce')
-    combined['lower_bound']=pd.to_numeric(combined.lower_bound,errors='coerce')
-    combined['yoy_pct']=pd.to_numeric(combined.yoy_pct,errors='coerce')
-    combined['annual_net_change']=pd.to_numeric(combined.annual_net_change,errors='coerce')
-    return combined.sort_values(['year','variable','source_id','technology']).reset_index(drop=True)
-
-
-def solar_exports(history):
-    """Keep qualified annual export observations; reject incomplete monthly files."""
-    return history.loc[history.variable.str.startswith('module_export_')].copy().sort_values(['variable','year','source_id']).reset_index(drop=True)
-
-
 def clean_operations(root=ROOT):
-    data=source_records(root,'data/raw/manual/manufacturing_observations.csv','firm_manufacturing_observation')
+    data=pd.read_csv(Path(root)/'data/raw/manual/manufacturing_observations.csv',keep_default_na=False)
     if data.observation_id.duplicated().any():raise ValueError('Duplicate manufacturing observation')
-    data['year']=pd.to_numeric(data.year,errors='raise').astype(int)
     data['value_gw']=pd.to_numeric(data.reported_value)*data.reported_unit.map({'MW':.001,'GW':1})
     data['point_value']=data.value_gw.where(data.relation.eq('eq'))
     prior=data[['firm_id','year','variable','comparison_group','point_value']].copy();prior['year']+=1
@@ -294,16 +287,14 @@ def clean_operations(root=ROOT):
 def model_input_audit(sample,root=ROOT):
     """Trace the six required financial cells per outcome case to retained readings."""
     from acquisition import read_source_text
-    root=Path(root);raw=source_records(root,'data/raw/manual/firm_observations.csv','corporate_observation')
-    reconciliation=provenance_records(root,'grant_component_reconciliation').astype(str)
-    taxes=provenance_records(root,'grant_tax_exclusion').astype(str)
-    pages=provenance_records(root,'original_pdf_pagination_review').astype(str)
-    urls=pd.read_csv(root/'data/metadata/sources.csv',keep_default_na=False).set_index('source_id').url.to_dict()
+    root=Path(root);raw=pd.read_csv(root/'data/raw/manual/firm_observations.csv',dtype=str,keep_default_na=False)
+    reconciliation=pd.read_csv(root/'data/metadata/grant_component_reconciliation.csv',dtype=str,keep_default_na=False)
+    taxes=pd.read_csv(root/'data/metadata/grant_tax_exclusions.csv',dtype=str,keep_default_na=False)
+    pages=pd.read_csv(root/'data/metadata/original_pdf_pagination_reviews.csv',dtype=str,keep_default_na=False)
+    urls=pd.read_csv(root/'data/raw/source_manifest.csv',keep_default_na=False).set_index('source_id').url.to_dict()
     text_cache={};output=[]
     def text(sid):
-        if sid not in text_cache:
-            try:text_cache[sid]=read_source_text(sid,root)
-            except (FileNotFoundError,ValueError,KeyError):text_cache[sid]=None
+        if sid not in text_cache:text_cache[sid]=read_source_text(sid,root)
         return text_cache[sid]
     def present(value,content):
         n=Decimal(str(value));return any(v in content for v in [str(n),f'{n:.2f}',f'{n:,.2f}'])
@@ -313,31 +304,24 @@ def model_input_audit(sample,root=ROOT):
             for variable in variables:
                 selected=raw.loc[raw.firm_id.eq(row.firm_id)&raw.fiscal_year.eq(str(year))&raw.variable.eq(variable)]
                 if len(selected)!=1:raise ValueError('No unique model input cell')
-                cell=selected.iloc[0];content=text(cell.source_id)
-                verified=(present(cell.reported_value,content) if content is not None else
-                    cell.validation_status in ['verified_primary_text','verified_full_issuer_text'])
-                verification_method='Retained source text' if content is not None else 'Consolidated cell provenance; raw source text is local-only'
-                calculation='Direct reported number'
+                cell=selected.iloc[0];verified=present(cell.reported_value,text(cell.source_id));calculation='Direct reported number'
                 if variable=='grant_income_rmb':
                     rc=reconciliation.loc[reconciliation.firm_id.eq(row.firm_id)&reconciliation.year.eq(str(year))]
                     if len(rc)!=1:raise ValueError('Grant reconciliation absent')
                     rc=rc.iloc[0];parts=[rc[c] or '0' for c in ['component1_rmb','component2_rmb','component3_rmb']]
                     deduction=Decimal(rc.tax_exclusion_rmb or '0')
-                    component_text=text(rc.source_id)
                     verified=(sum(map(Decimal,parts))-deduction==Decimal(cell.reported_value)
-                        and rc.review_status=='RECONCILED'
-                        and (component_text is None or all(Decimal(v)==0 or present(v,component_text) for v in parts)))
+                        and rc.review_status=='RECONCILED' and all(Decimal(v)==0 or present(v,text(rc.source_id)) for v in parts))
                     if deduction:
                         tax=taxes.loc[taxes.firm_id.eq(row.firm_id)&taxes.year.eq(str(year))]
                         verified &= sum(Decimal(t.excluded_rmb) for t in tax.itertuples())==deduction
-                        verified &= all(text(t.source_id) is None or present(t.excluded_rmb,text(t.source_id)) for t in tax.itertuples())
+                        verified &= all(present(t.excluded_rmb,text(t.source_id)) for t in tax.itertuples())
                     calculation=' + '.join(parts)+' - '+str(deduction)+' = '+cell.reported_value
                 page_verified=((pages.source_id==cell.source_id)&(pages.firm_id==row.firm_id)&(pages.year==str(year))&(pages.variable==variable)).any()
                 output.append(dict(firm_id=row.firm_id,outcome_year=row.fiscal_year,source_year=year,variable=variable,
                     reported_value=cell.reported_value,reported_unit=cell.reported_unit,source_id=cell.source_id,url=urls[cell.source_id],
                     original_label=cell.original_label,locator=cell.page,calculation=calculation,
-                    numeric_reading_verified=bool(verified),verification_method=verification_method,
-                    original_pdf_page_rechecked=bool(page_verified)))
+                    numeric_reading_verified=bool(verified),original_pdf_page_rechecked=bool(page_verified)))
     audit=pd.DataFrame(output)
     if not audit.numeric_reading_verified.all():raise ValueError('A model input failed the retained-source/reconciliation audit')
     return audit

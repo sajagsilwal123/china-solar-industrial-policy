@@ -55,7 +55,7 @@ A single preferred observation is selected for each indicator and year. Alternat
 | Global installed solar PV capacity | 2000–2025 | GW |
 | Annual net capacity additions | 2001–2025 | GW |
 
-Annual net additions are calculated from consecutive year-end installed capacity observations using the September 2026 IRENASTAT release.
+Annual net additions are calculated from consecutive year-end installed capacity observations using the September 2026 IRENASTAT release. The world series sums available country/area entries; missing entries are excluded, so the result may be incomplete and is not an official global total. Changes can also reflect changes in reporting coverage.
 
 ### 2.3 Corporate Financial and Operating Disclosures
 
@@ -130,12 +130,11 @@ china-solar-industrial-policy/
 │   └── FINDINGS.md
 ├── requirements.txt
 ├── .gitignore
-├── CHECKLIST.md
 ├── TODO.md
 └── README.md
 ```
 
-The LaTeX project and PDFs are kept in the sibling `Research Paper/` folder outside this repository. Figures are generated in that folder when it is present, or in `outputs/figures/` for a standalone repository.
+The LaTeX project and PDFs are kept in the sibling `Research Paper/` folder outside this repository. Figures are generated in `outputs/figures/`.
 
 ## 6. Installation and Execution
 

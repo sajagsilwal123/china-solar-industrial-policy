@@ -10,11 +10,11 @@ The mechanism is policy support → financing, risk and demand incentives → R&
 
 ## Historical analysis
 
-The annual search horizon is 2000–2025; missing years are not filled. Figure 1 plots one preferred annual China module-output observation alongside the policy registry. It distinguishes reported values, approximate values and lower bounds. A lower bound is plotted at its threshold and labelled with “>”; it is not an exact observation. Dagger markers identify unresolved source/vintage differences in 2024–2025; a double dagger identifies a 2018 table/prose conflict. Policy markers use a verified effective date where available and an issue date otherwise. Chronology is descriptive and supplies no counterfactual.
+The annual search horizon is 2000–2025. Figure 1 shows selected annual China module output, policy milestones and installed PV capacity. Selected values and alternatives are recorded in `data/metadata/research_scope.json` and the local source evidence. Policy timing is descriptive and supplies no counterfactual.
 
-Figure 4 uses IRENA PV capacity only. China uses the IRENASTAT country series for 2000–2025; global PV uses IRENA's 2016 edition through 2015 and its 2026 edition from 2016 through 2025. The global series therefore begins in 2006, the earliest retained IRENA global PV observation. IRENA's regional “Solar energy” aggregate combines PV and solar thermal, and missing country records are not treated as zero. Annual net additions are differences between consecutive annual installed-capacity observations, not gross installations.
+The IRENASTAT country extract supplies China PV capacity and a sum of reported country/area observations for 2000–2025. Missing entries are excluded from the sum, so it may be incomplete and should not be treated as an official world total. Differences between years can reflect changes in reporting coverage. Annual net additions are stock differences, not gross installations.
 
-Figure 5 uses one preferred typical-price observation per year for standard crystalline-silicon modules, 2010–2025. Prices are nominal RMB/W. The source tables do not state a consistent tax basis; no inflation adjustment or currency conversion is applied.
+Figure 3 uses matched source-year China/world output pairs and one typical standard crystalline-silicon module price per year for 2010–2025. Prices are nominal RMB/W; tax basis and quote timing are not established.
 
 ## Corporate variables and sample
 

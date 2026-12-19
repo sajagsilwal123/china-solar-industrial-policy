@@ -1,0 +1,36 @@
+{
+  "prior_network_checks": {
+    "checked_on": "2026-12-11",
+    "shell_download_probe": {
+      "ember-energy.org": "DNS resolution failed",
+      "www.cninfo.com.cn": "DNS resolution failed",
+      "www.sse.com.cn": "DNS resolution failed"
+    },
+    "web_retrieval": {
+      "annual_report_text": "available; key grant/R&D tables checked",
+      "ember_csv": "not accessible via web tool",
+      "original_PDF_bytes": "not cached"
+    },
+    "rule": "A web text read is not an original PDF download. Manual extraction CSVs contain sourced facts, not raw source documents."
+  },
+  "rejected_downloads": [
+    {
+      "url": "https://files.ember-energy.org/public-downloads/customs/outputs/clean_tech_exports_full_release_monthly.csv",
+      "retrieved_on": "2026-12-12",
+      "complete": false,
+      "characters": 1000000,
+      "issue": "Reader truncates at1000000characters; last row incomplete; country coverage incomplete; NOT suitable for national aggregation.",
+      "sha256": "84abe284501d1af6d39fbcd38f96a64e4720683bb339127a7aadd24e8a0715d0",
+      "bytes": 1000000
+    },
+    {
+      "url": "https://files.ember-energy.org/public-downloads/customs/outputs/mart_solar_exports_full_release_monthly.csv",
+      "retrieved_on": "2026-12-12",
+      "complete": false,
+      "characters": 1000000,
+      "issue": "Reader truncates at1000000characters; last row incomplete; country coverage incomplete; NOT suitable for national aggregation.",
+      "sha256": "11f20b808a3a549259b22dc4faebe8056ee4cf10fa87980dbf814a74fd6962fc",
+      "bytes": 1000000
+    }
+  ]
+}
