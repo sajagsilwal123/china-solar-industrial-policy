@@ -1,38 +1,42 @@
-# Government Subsidies, Technological Innovation and Manufacturing Expansion in China's Solar PV Industry
+<h1 align="center">Government Subsidies, Technological Innovation and Manufacturing Expansion in China's Solar PV Industry</h1>
 
-**Preliminary Empirical Research**
+<p align="center"><strong>Preliminary Empirical Research in Chinese Economy</strong></p>
 
-Introduction to Chinese Economy | Master of Finance  
-Peking University HSBC Business School (PHBS)  
-Sajag Silwal
+<p align="center">Peking University HSBC Business School (PHBS)</p>
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white) ![Research](https://img.shields.io/badge/Research-Chinese%20Economy-555555)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11 or later">
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter Notebook">
+  <img src="https://img.shields.io/badge/Research-Chinese%20Economy-0055A4" alt="Research: Chinese Economy">
+  <img src="https://img.shields.io/badge/Data-2000%E2%80%932025-238636" alt="Industry data: 2000 to 2025">
+</p>
 
-## 1. Research Overview
+---
 
-China's solar photovoltaic (PV) industry has expanded rapidly since the early 2000s, supported by industrial policies, technological improvements, domestic demand and integration into global markets.
+## Overview
 
-This research examines how government subsidies and industrial policies relate to technological innovation and manufacturing expansion, using historical industry statistics and financial disclosures from listed solar manufacturers.
+An empirical research project examining how government subsidies and industrial policies relate to technological innovation and manufacturing expansion in China's solar photovoltaic (PV) industry, using historical industry statistics, listed-company disclosures and a reproducible Python notebook workflow.
 
 | Research Information | Details |
 | :--- | :--- |
-| Research area | Chinese Economy |
-| Country | China |
-| Industry | Solar photovoltaics (PV) |
-| Industry study period | 2000–2025, where data are available |
-| Corporate analysis period | 2016–2025, unbalanced annual panel |
-| Methodology | Descriptive analysis and two-way fixed-effects regression |
-| Research environment | Python and Jupyter Notebook |
+| **Research area** | Chinese Economy |
+| **Country** | China |
+| **Industry** | Solar photovoltaics (PV) |
+| **Industry study period** | 2000–2025, where data are available |
+| **Corporate analysis period** | 2016–2025, unbalanced annual panel |
+| **Data frequency** | Annual |
+| **Methodology** | Descriptive analysis and two-way fixed-effects regression |
+| **Research environment** | Python and Jupyter Notebook |
 
 ### Research Question
 
 > How have government subsidies and industrial policies shaped technological innovation and manufacturing expansion in China's solar PV industry?
 
-## 2. Data Sources
+## Data Sources
 
 See [Data sources and verification](docs/SOURCES.md) for source links, coverage, measurement definitions and limitations.
 
-## 3. Empirical Methodology
+## Empirical Methodology
 
 The historical analysis examines manufacturing output, installed PV capacity, industrial policy milestones, technology adoption and international market shares.
 
@@ -47,7 +51,7 @@ Grant intensity measures government grants recognized in income. R&D intensity m
 
 Model 1 is estimated on the reviewed panel. Model 2 requires sufficient comparable capacity observations before estimation. The analysis evaluates economic associations and does not establish causal policy effects. Further details are available in [METHODOLOGY.md](docs/METHODOLOGY.md).
 
-## 4. Research Workflow
+## Research Workflow
 
 | Stage | File | Responsibility |
 | :--- | :--- | :--- |
@@ -57,7 +61,7 @@ Model 1 is estimated on the reviewed panel. Model 2 requires sufficient comparab
 | 04 | `src/visualization.py` | Historical and corporate figures |
 | 05 | `src/preliminary_analysis.ipynb` | Reproducible preliminary analysis |
 
-## 5. Installation and Execution
+## Installation and Execution
 
 ### Prerequisites
 
@@ -89,7 +93,7 @@ Alternatively, open `src/preliminary_analysis.ipynb` in Jupyter and run all cell
 
 The analytical workflow runs offline using locally retained source evidence. Raw data is intentionally excluded from Git and must be supplied separately to reproduce the analysis.
 
-## 6. Data Quality and Reproducibility
+## Data Quality and Reproducibility
 
 - Preserve original source evidence and references.
 - Maintain consistent accounting definitions, units and reporting periods.
@@ -100,7 +104,7 @@ The analytical workflow runs offline using locally retained source evidence. Raw
 
 Source provenance is documented in `data/raw/source_manifest.csv` and `data/metadata/`.
 
-## 7. Author
+## Author
 
 **Sajag Silwal**  
 Master of Finance  
