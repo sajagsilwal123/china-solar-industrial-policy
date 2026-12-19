@@ -57,37 +57,7 @@ Model 1 is estimated on the reviewed panel. Model 2 requires sufficient comparab
 | 04 | `src/visualization.py` | Historical and corporate figures |
 | 05 | `src/preliminary_analysis.ipynb` | Reproducible preliminary analysis |
 
-## 5. Repository Structure
-
-```text
-china-solar-industrial-policy/
-├── src/
-│   ├── acquisition.py
-│   ├── cleaning.py
-│   ├── analysis.py
-│   ├── visualization.py
-│   ├── preliminary_analysis.ipynb
-│   └── tests/
-├── data/
-│   ├── raw/                 # Local research inputs; Git-ignored
-│   ├── processed/
-│   └── metadata/
-├── outputs/
-│   ├── tables/
-│   └── diagnostics/
-├── docs/
-│   ├── SOURCES.md
-│   ├── METHODOLOGY.md
-│   └── FINDINGS.md
-├── requirements.txt
-├── .gitignore
-├── TODO.md
-└── README.md
-```
-
-The LaTeX project and PDFs are kept in the sibling `Research Paper/` folder outside this repository. Figures are generated in `outputs/figures/`.
-
-## 6. Installation and Execution
+## 5. Installation and Execution
 
 ### Prerequisites
 
@@ -119,7 +89,7 @@ Alternatively, open `src/preliminary_analysis.ipynb` in Jupyter and run all cell
 
 The analytical workflow runs offline using locally retained source evidence. Raw data is intentionally excluded from Git and must be supplied separately to reproduce the analysis.
 
-## 7. Data Quality and Reproducibility
+## 6. Data Quality and Reproducibility
 
 - Preserve original source evidence and references.
 - Maintain consistent accounting definitions, units and reporting periods.
@@ -130,7 +100,7 @@ The analytical workflow runs offline using locally retained source evidence. Raw
 
 Source provenance is documented in `data/raw/source_manifest.csv` and `data/metadata/`.
 
-## 8. Author
+## 7. Author
 
 **Sajag Silwal**  
 Master of Finance  
