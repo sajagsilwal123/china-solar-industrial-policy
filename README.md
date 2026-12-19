@@ -30,56 +30,7 @@ This research examines how government subsidies and industrial policies relate t
 
 ## 2. Data Sources
 
-The project prioritizes official statistical publications, publicly accessible datasets and consolidated company filings.
-
-### 2.1 International Energy Agency — IEA PVPS
-
-[National Survey Reports](https://iea-pvps.org/national-survey-reports/) · [Trends Reports](https://iea-pvps.org/trends_reports/) · [China National Survey 2025](https://iea-pvps.org/national_survey/nsr-china-2025/)
-
-| Dataset | Coverage | Unit |
-| :--- | :--- | :--- |
-| China solar module production | 2001–2025 | GW |
-| Annual national manufacturing capacity | 2014–2025 | GW/year |
-| Typical module selling price | 2010–2025 | Nominal RMB/W |
-| China's share of global module production | Selected comparable years | % |
-
-A single preferred observation is selected for each indicator and year. Alternative readings and source definitions are retained in the provenance register.
-
-### 2.2 International Renewable Energy Agency — IRENA
-
-[IRENASTAT electricity statistics](https://pxweb.irena.org/pxweb/en/IRENASTAT/IRENASTAT__Power%20Capacity%20and%20Generation/Country_ELECSTAT_2026_H2_PX.px/) · [Renewable Energy Statistics 2026](https://www.irena.org/Publications/2026/Jul/Renewable-Energy-Statistics-2026)
-
-| Dataset | Coverage | Unit |
-| :--- | :--- | :--- |
-| China's installed solar PV capacity | 2000–2025 | GW |
-| Global installed solar PV capacity | 2000–2025 | GW |
-| Annual net capacity additions | 2001–2025 | GW |
-
-Annual net additions are calculated from consecutive year-end installed capacity observations using the September 2026 IRENASTAT release. The world series sums available country/area entries; missing entries are excluded, so the result may be incomplete and is not an official global total. Changes can also reflect changes in reporting coverage.
-
-### 2.3 Corporate Financial and Operating Disclosures
-
-[CNINFO](https://www.cninfo.com.cn/)
-
-| Dataset | Measurement |
-| :--- | :--- |
-| Recognized government grants | RMB |
-| Total R&D investment | RMB |
-| Operating revenue | RMB |
-| Total assets and liabilities | RMB |
-| Comparable year-end module capacity | GW/year |
-
-Consolidated annual reports provide the financial and operating variables. Accounting definitions, reporting scope and restatements are reviewed before observations are included in the analytical sample.
-
-### 2.4 Supplementary Data Sources
-
-| Institution or publication | Purpose | Source |
-| :--- | :--- | :--- |
-| NDRC, Ministry of Finance and NEA | 2018 photovoltaic support adjustment | [Official notice](https://hunb.nea.gov.cn/dtyw/gjnyjdt/202310/t20231022_188140.html) |
-| Ministry of Finance and State Taxation Administration | 2024 export tax rebate adjustment | [Official announcement](https://szs.mof.gov.cn/zhengcefabu/202411/t20241115_3947628.htm) |
-| CPIA and CCID | Commercial technology adoption and cell efficiency | [Industry Development Roadmap 2024–2025](https://pdf.dfcfw.com/pdf/H3_AP202503131644327919_1.pdf) |
-
-The complete source list and measurement definitions are available in [SOURCES.md](docs/SOURCES.md).
+See [Data sources and verification](docs/SOURCES.md) for source links, coverage, measurement definitions and limitations.
 
 ## 3. Empirical Methodology
 
